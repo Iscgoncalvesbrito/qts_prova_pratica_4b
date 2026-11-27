@@ -7,14 +7,20 @@ from app.biblioteca.emprestimo import calcular_multa_atraso
         
     "dias_atraso, valor_esperado",
     [
-        (-1, 0.0),
-        (0, 0.0),
-        (1, 1.50),
-        (7, 10.50),
-        (8, 29)
+        (-1, "professor", 0.0),
+        (0, "professor", 0.0),
+        (1, "professor", 1.50),
+        (7, "professor", 10.50),
+        (8, "professor", 29)
+
+        (4, "professor", 3),
+        (4, "PROFESSOR", 3),
+        (10, "funcionario", 28),
+        (25, "aluno", 60)
+
     ],
 )
-def test_calcular_multa_atraso(dias_atraso, valor_esperado):
-    pass
 
-# calcular_multa_atraso(dias_atraso) == valor_esperado
+def test_calcular_multa_atraso(dias_atraso,perfil_leitor, valor_esperado):
+    assert calcular_multa_atraso(dias_atraso) == valor_esperado
+
